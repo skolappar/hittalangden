@@ -614,8 +614,15 @@
     /* kvittotext vid rätt svar */
     if (G.jmf.ok && G.jmf.t >= 0.98) {
       var s = L.s;
-      var yy = Math.min(L.cmpTop + L.bw * 0.5, L.cmpBottom - SAKER[G.jmf.id].hb * L.bw - 14 * s);
-      txt(ORD_STOR[mal()] + ' klossar!', W / 2, Math.max(L.qY + 30 * s, yy), 24 * s, COL.greenD, 'center', 900, W - 2 * L.m);
+      /* above the thing as it is drawn (a tall boot covered the words), on a light pill */
+      var yy = Math.max(L.qY + 30 * s, Math.min(L.cmpTop + L.bw * 0.5, o.yb - o.h - 20 * s));
+      var ord = ORD_STOR[mal()] + ' klossar!';
+      ctx.font = '900 ' + (24 * s) + 'px "Trebuchet MS", ui-rounded, system-ui, sans-serif';
+      var tw = Math.min(ctx.measureText(ord).width, W - 2 * L.m) + 28 * s;
+      ctx.save(); ctx.globalAlpha = 0.92;
+      rr(W / 2 - tw / 2, yy - 19 * s, tw, 38 * s, 19 * s, 'rgba(255,253,245,1)');
+      ctx.restore();
+      txt(ord, W / 2, yy, 24 * s, COL.greenD, 'center', 900, W - 2 * L.m);
     }
   }
 
